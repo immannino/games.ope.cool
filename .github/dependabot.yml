@@ -1,0 +1,33 @@
+# Weekly dependency updates. Minor and patch updates are grouped into one pull
+# request per ecosystem; major updates stay as their own pull requests.
+#
+# packages/dice-physics has no dependencies and no lockfile, so it is not listed.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      github-actions-minor-and-patch:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
+
+  - package-ecosystem: npm
+    directories:
+      - /api
+      - /games/iced-cold-beer
+      - /games/shut-the-box
+      - /games/spice-dreamer
+    schedule:
+      interval: weekly
+    groups:
+      npm-minor-and-patch:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
