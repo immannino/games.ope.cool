@@ -14,10 +14,10 @@
   "license": "ISC",
   "type": "module",
   "dependencies": {
-    "better-auth": "^1.7.10",
-    "littlejsengine": "^1.27.0"
+    "better-auth": "^1.7.28",
+    "littlejsengine": "^1.31.0"
   },
   "devDependencies": {
-    "vite": "^8.3.4"
+    "vite": "^8.4.0"
   }
 }
