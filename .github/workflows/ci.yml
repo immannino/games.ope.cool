@@ -1,0 +1,68 @@
+name: CI
+
+# Runs on every pull request, including Dependabot updates to api/ and
+# workflow files. The Pages workflow only builds games, and only when its
+# path filter matches, so it is not the check auto-merge waits on.
+on: pull_request
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  games:
+    name: games
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # Node 22 matches .github/workflows/deploy.yml. There is no engines field or .nvmrc.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: games/*/package-lock.json
+      - name: Install, test, and build
+        run: |
+          set -euo pipefail
+          found=0
+          for pkg in games/*/package.json; do
+            [ -f "$pkg" ] || continue
+            found=1
+            dir=$(dirname "$pkg")
+            echo "==> $dir"
+            (
+              cd "$dir"
+              npm ci --no-audit --no-fund
+              if [ "$(npm pkg get scripts.test)" != "{}" ]; then
+                npm test
+              fi
+              npm run build
+            )
+          done
+          if [ "$found" -eq 0 ]; then
+            echo "No game packages found under games/"
+            exit 1
+          fi
+
+  api:
+    name: api
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: api
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: api/package-lock.json
+      - name: Install
+        run: npm ci --no-audit --no-fund
+      - name: Build worker
+        env:
+          WRANGLER_SEND_METRICS: "false"
+        run: npx wrangler deploy --dry-run --outdir dist
