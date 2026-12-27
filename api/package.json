@@ -10,12 +10,12 @@
   "dependencies": {
     "@libsql/client": "^0.18.0",
     "@libsql/kysely-libsql": "^0.4.1",
-    "better-auth": "^1.7.30",
+    "better-auth": "^1.7.32",
     "hono": "^4.13.23",
     "kysely": "^0.29.10"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^5.20261216.1",
-    "wrangler": "^4.175.0"
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "wrangler": "^4.177.0"
   }
 }
