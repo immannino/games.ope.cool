@@ -91,7 +91,7 @@ jobs:
             cp -r "$dir" "_site/${dir#_artifacts/game-}"
           done
           find _site -maxdepth 2 | sort
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
